@@ -1,3 +1,6 @@
+import argparse
+import numpy as noom
+
 from physics import Spacetime
 
 def orbitToCartesian(sol):
@@ -45,9 +48,9 @@ def main():
 
     orbit_radius = max(9.0*space.M,r_isco + 2.0*space.M)
 
-    x0, u0 = space.circular_orbit(orbit_radius,direction=args.direction)
+    x0, u0 = space.circOrbit(orbit_radius,direction=args.direction)
 
-    solution = space.integrate(x0,u0,tau_max=260.0,max_step=0.35)
+    solution = space.integrate(x0,u0,tauMax=260.0,maxStep=0.35)
 
     orbit_points = orbit_to_cartesian(solution)
 
@@ -56,8 +59,7 @@ def main():
     plotter.set_background("#05070d")
 
     # Event horizon.
-    horizon = pv.Sphere(radius=r_h,theta_resolution=100,phi_resolution=100
-    )
+    horizon = pv.Sphere(radius=r_h,theta_resolution=100,phi_resolution=100)
 
     plotter.add_mesh(horizon, color="#020207",smooth_shading=True, specular=0.9)
 

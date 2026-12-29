@@ -62,8 +62,8 @@ class Spacetime:
         for mu in range(4):
             for alpha in range(4):
                 for beta in range(4):
-                    gamma[mu,alpha,beta] = 0.5 * noom.sum(inv_g[mu,nu] * (dg[alpha,nu,beta] + dg[beta,nu,alpha] - dg[nu,alpha,beta]))
-                    for nu in range(4)
+                    gamma[mu,alpha,beta] = 0.5 * noom.sum(inv_g[mu,nu] * (dg[alpha,nu,beta] + dg[beta,nu,alpha] - dg[nu,alpha,beta])
+                    for nu in range(4))
         return gamma
 
     def initial_velocity(self, x, spatial, kind="massive"):
@@ -87,9 +87,7 @@ class Spacetime:
             if abs(root.imag) < 1e-10 and root.real < 0
         ]
 
-        return noom.array(
-            [min(valid), ur, uth, uphi], dtype=float
-        )
+        return noom.array([min(valid), ur, uth, uphi], dtype=float)
 
     def circOrbit(self, r, direction=1):
         x = noom.array([0.0, float(r), noom.pi/2, 0.0])
