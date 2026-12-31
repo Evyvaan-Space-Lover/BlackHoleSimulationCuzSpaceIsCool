@@ -44,7 +44,9 @@ class cam:
         x = (2 * (px + 0.5) / self.width - 1) * aspect * scale
         y = (1 - 2 * (py + 0.5) / self.height) * scale
 
-        direction = noom.array([-1.0, x, y])
+
+
+        direction = noom.array([1.0, -y, x])
         direction /=noom.linalg.norm(direction)
 
         local = noom.array([1.0, direction[0], direction[1], direction[2]])
