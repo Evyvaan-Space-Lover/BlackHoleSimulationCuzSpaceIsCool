@@ -18,6 +18,8 @@ class Renderer:
             return 0
         if solution.t_events[1].size:
             return 1
+        if not solution.success:
+            return 3
         
         return 2
 
@@ -30,7 +32,8 @@ class Renderer:
         colors = {
             0: (0, 0, 0),
             1: (90, 160, 210),
-            2: (180, 60, 130)
+            2: (180, 60, 130),
+            3: (255, 0, 0) #if kaboom
         }
 
         for py in range(height):

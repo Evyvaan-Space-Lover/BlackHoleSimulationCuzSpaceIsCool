@@ -14,7 +14,7 @@ class cam:
         gi = self.space.inverseMetric(x)
         g = self.space.metric(x)
         r = x[1]
-        theta= [2]
+        theta= x[2]
 
         s = noom.sin(theta)
 
@@ -50,9 +50,10 @@ class cam:
         direction /=noom.linalg.norm(direction)
 
         local = noom.array([1.0, direction[0], direction[1], direction[2]])
+        
+        
         p = local @ self.tetrad
-
-        return p
+        return self.space.metric(self.position) @ p
 
     def pixelRay(self, px, py):
         p =self.pixelMomentum(px, py)
