@@ -20,4 +20,4 @@ def integrateRay(space, x0, p0, affine_max=100.0, max_step=0.2, rtol=1e-9, atol=
     escapeEvent.terminal = True
     escapeEvent.direction = 1
 
-    return solve_ivp(space.hamiltonian_rhs, (0.0, -float(affine_max)), y0, method="DOP853", events=(horizon_event, escape_event), max_step=max_step, rtol=rtol, atol=atol)
+    return solve_ivp(space.hamiltonian_rhs, (0.0, -float(affine_max)), y0, method="DOP853", events=(horizonEvent, escapeEvent), max_step=max_step, rtol=rtol, atol=atol)
