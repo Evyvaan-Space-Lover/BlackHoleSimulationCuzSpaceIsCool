@@ -14,5 +14,5 @@ def integrateRay(space, x0, p0, affine_max=100.0, max_step=0.2, rtol=1e-9, atol=
     horizonEvent.terminal = True
     horizonEvent.direction = -1
 
-    return solve_ivp(space.hamiltonian_rhs, (0, float(affine_max)), y0, method="DOP853", events=horizonEvent, max_step=max_step, rtol=rtol, atol=atol)
+    return solve_ivp(space.hamiltonian_rhs,(0,-float(affine_max)),y0,method="DOP853",events=horizon_event,max_step=max_step,rtol=rtol,atol=atol)
 

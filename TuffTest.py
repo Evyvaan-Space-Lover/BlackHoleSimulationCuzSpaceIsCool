@@ -54,3 +54,12 @@ print("Initial p_phi:", solution.y[7,0])
 print("Final p_phi:", solution.y[7,-1])
 print("p_t drift:", solution.y[4,-1]-solution.y[4,0])
 print("p_phi drift:", solution.y[7,-1]-solution.y[7,0])
+
+from camera import cam
+
+space = Spacetime(M=1.0, a=0.9)
+camera = cam(space, r=30.0, width=640, height=480)
+
+print("Tetrad:\n", camera.tetrad)
+print("Centre pixel momentum:", camera.pixelMomentum(319, 239))
+print("Corner pixel momentum:", camera.pixelMomentum(0, 0))
