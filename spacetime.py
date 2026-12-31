@@ -24,7 +24,7 @@ class Spacetime:
         A = (r*r+self.a*self.a)**2-self.a*self.a*delta*s*s
         g = noom.zeros((4, 4))
 
-        g[0, 0] = -(1-1*self.M*r/sigma)
+        g[0, 0] = -(1-2*self.M*r/sigma)
         g[0, 3] = g[3, 0] = -2*self.M*r*self.a*s*s/sigma
         g[1, 1] = sigma/delta
         g[2, 2] = sigma
@@ -70,4 +70,8 @@ class Spacetime:
 
     def nullError(self, x, p):
         return 2*self.hamiltonian(x, p)
+    
+
+
+
 
