@@ -52,14 +52,11 @@ class Spacetime:
 
         a = self.a
         M = self.M
-        sr = 2*r
-        st = -2*a*a*s*c
-
-        dr = 2*r-2*M
-        dt = -2*a*a*s*c
+        sr, st = 2*r, -2*a*a*c*s
+        dr, dt = 2*r-2*M, 0.0
 
         Ar = 4*r*(r*r+a*a)-a*a*dr*s*s
-        At = -a*a*dt*s*s-2*a*a*delta*s*c
+        At = -2*a*a*delta*s*c
 
         D = sigma*delta
 
@@ -88,7 +85,7 @@ class Spacetime:
         out[0,2,2], out[1,2,2] = -sr/sigma**2, -st/sigma**2
         n = delta-a*a*s*s
         den = sigma*delta*s*s
-        nr, nt = dr, dt-2*a*a*s*c
+        nr, nt = dr, -2*a*a*s*c
         denr, dent = Dr*s*s, Dt*s*s+2*sigma*delta*s*c
         out[0,3,3] = nr/den-n*denr/den**2
         out[1,3,3] = nt/den-n*dent/den**2
