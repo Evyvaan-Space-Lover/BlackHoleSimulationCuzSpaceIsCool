@@ -1,3 +1,7 @@
 raytraced1.png
 AtlasHoldsTheSkySoKickHisAhhLowk.py
 skytest.png
+
+__pycache__/
+*.nbc
+*.nbi
