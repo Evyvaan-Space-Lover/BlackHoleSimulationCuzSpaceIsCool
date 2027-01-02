@@ -2,7 +2,7 @@ import numpy as noom
 from PIL import Image, ImageDraw, ImageFont
 
 class Sky:
-    def __init__(self, width=2048, height=1024, star_count=900, seed=42):
+    def __init__(self, width=2048, height=1024, star_count=12000, seed=42):
         self.width = width
         self.height = height
         self.image = self._generate(star_count, seed)
@@ -22,11 +22,11 @@ class Sky:
             brightness = int(rng.integers(90, 256))
             tint = rng.choice([0, 1, 2])
             color = [brightness, brightness, brightness]
-            color[tint] = min(255, brightness + int(rng.integers(0, 55)))
+            color[tint] = min(255, brightness + int(rng.integers(0, 45)))
             radius = rng.choice([0,0, 0, 1, 1, 2])
             draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill=tuple(color))
 
-            return image
+        return image
 
     def sample(self, theta, phi):
         u = (phi % (2 * noom.pi)) / (2 * noom.pi)
