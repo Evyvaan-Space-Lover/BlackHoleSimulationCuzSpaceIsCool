@@ -1,4 +1,3 @@
-
 from spacetime import Spacetime
 from camera import cam
 from renderer import Renderer
@@ -6,7 +5,7 @@ from renderer import Renderer
 
 def main():
     space = Spacetime(M=1.0, a=0.9)
-    camera = cam(space, r=30.0, fov=60.0, width=48, height=36)
+    camera = cam(space, r=30.0, fov=60.0, width=96, height=72)
     renderer = Renderer(camera, r_max=100.0, affine_max=250.0)
 
     print("Kerr black hole ray tracer")
