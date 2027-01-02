@@ -17,7 +17,13 @@ p0 = noom.array([p_t, p_r, p_theta, p_phi])
 
 print("Initial Hamiltonian:", space.hamiltonian(x0, p0))
 
-solution = integrateRay(space, x0, p0, affine_max=50.0)
+solution = integrateRay(
+    space, x0, p0,
+    affine_max=50.0,
+    max_step=0.05,
+    rtol=1e-11,
+    atol=1e-13
+)
 
 print("\nIntegration successful:", solution.success)
 print("Integration message:", solution.message)
