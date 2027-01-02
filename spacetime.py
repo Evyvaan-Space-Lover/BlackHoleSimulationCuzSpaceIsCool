@@ -69,7 +69,7 @@ class Spacetime:
             return (nr/D-n*Dr/D**2, nt/D-n*Dt/D**2)
 
         vals = [
-            (-A, Ar, At),
+            (-A, -Ar, -At),
             (-2*M*r*a, -2*M*a, 0.0),
             (delta, dr, dt),
             (1.0, 0.0, 0.0),
